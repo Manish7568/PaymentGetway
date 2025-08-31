@@ -1,0 +1,71 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: black;
+            background-size: cover;
+            background-repeat: no-repeat;
+
+
+        }
+        .scrole{
+            width: 300px;
+            height: 300px;
+            position: relative;
+            animation: rotate 10s linear infinite;
+
+        }
+        .scrole1{
+            width: 100px;
+            height: 100px;
+            background-image: url(earth.jpeg);
+            background-size: cover;
+            background-position: center;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transition: translate(-50%,-50%);
+
+        }
+        .scrole2{
+            width: 30px;
+            height: 30px;
+            background-image: url(moon.jpeg);
+            background-size: cover;
+            background-position: center;
+            position: absolute;
+            top: 0%;
+            left: 50%;
+            transition: translatex(-50%);
+
+
+        }
+    @keyframes rotate{
+        from{
+            transform: rotate(0deg);
+
+        }
+        to{
+            transform: rotate(360deg);
+        }
+    } 
+    </style>
+</head>
+<body> <div class="scrole">
+
+    <!-- <div class="scrole1"></div> -->
+    <div class="scrole2"></div>
+
+    
+</div>
+<div class="scrole1"></div>
+</body>
+</html>

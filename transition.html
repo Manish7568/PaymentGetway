@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Instagram-style Login (Demo) + YouTube Link</title>
+  <style>
+    :root{
+      --bg:#fafafa; --card:#fff; --accent:#3897f0; --muted:#8e8e8e;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; display:grid; place-items:center;
+      background: linear-gradient(180deg,#ffffff,#f3f6fb);
+      padding:28px;
+      color:#111;
+    }
+    .card{
+      width:100%; max-width:420px; background:var(--card); border-radius:12px;
+      box-shadow: 0 12px 30px rgba(20,30,50,0.08);
+      padding:26px;
+    }
+    .brand{ text-align:center; margin-bottom:12px; }
+    .brand h1{ margin:0; font-size:20px; letter-spacing:1px; }
+    .note{ font-size:13px; color:var(--muted); text-align:center; margin-top:6px; }
+    form{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+    input{ padding:12px; border-radius:8px; border:1px solid #e6e6e6; font-size:15px; }
+    input:focus{ outline: none; box-shadow:0 0 0 4px rgba(56,151,240,0.08); border-color: rgba(56,151,240,0.5); }
+    .btn{
+      padding:11px; border-radius:8px; border:0; font-weight:700; cursor:pointer;
+    }
+    .btn-login{ background:var(--accent); color:#fff; }
+    .divider{ display:flex; align-items:center; gap:12px; margin:16px 0; color:var(--muted); font-size:13px; }
+    .divider::before, .divider::after{ content:""; height:1px; background:#eee; flex:1; }
+    .btn-youtube{
+      display:flex; align-items:center; gap:10px; justify-content:center;
+      padding:10px; border-radius:8px; border:1px solid #ddd; background:#fff; text-decoration:none; color:#111;
+    }
+    .help{ font-size:13px; color:var(--muted); text-align:center; margin-top:10px; }
+    footer{ margin-top:14px; font-size:12px; color:var(--muted); text-align:center; }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="title">
+    <header class="brand">
+      <h1 id="title">Instagram-style Login (Demo)</h1>
+      <div class="note">Demo UI — It will not send credentials anywhere.</div>
+    </header>
+
+    <!-- Mock login form: prevented from submitting anywhere -->
+    <form id="loginForm" onsubmit="event.preventDefault(); demoSubmit();">
+      <label style="display:none" for="user">Username</label>
+      <input id="user" class="input" type="text" placeholder="Phone number, username, or email" aria-label="username" required>
+
+      <label style="display:none" for="pass">Password</label>
+      <input id="pass" class="input" type="password" placeholder="Password" aria-label="password" required>
+
+      <button class="btn btn-login" type="submit">Log In</button>
+    </form>
+
+    <div class="divider" aria-hidden="true">OR</div>
+
+    <!-- YouTube link button: replace href with your channel/video link -->
+    <a class="btn-youtube" id="ytLink" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer">
+      <!-- small play icon -->
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff0000" d="M10 15l5.196-3L10 9v6z"/><path fill="#111" d="M23.498 6.186a2.988 2.988 0 00-2.104-2.111C19.472 3.5 12 3.5 12 3.5s-7.473 0-9.395.575A2.988 2.988 0 00.5 6.186 31.02 31.02 0 000 12a31.02 31.02 0 00.5 5.814 2.988 2.988 0 002.105 2.111C4.527 20.5 12 20.5 12 20.5s7.472 0 9.394-.575a2.988 2.988 0 002.104-2.111A31.02 31.02 0 0024 12a31.02 31.02 0 00-.502-5.814z" opacity=".06"/></svg>
+      Watch tutorial on YouTube
+    </a>
+
+    <p class="help">Use the YouTube link to open a tutorial or help video in a new tab.</p>
+
+    <footer>Do not enter real Instagram credentials on untrusted pages. Use official OAuth for real integrations.</footer>
+  </main>
+
+  <script>
+    // Demo submission handler: never send credentials; just show a local confirmation
+    function demoSubmit(){
+      const user = document.getElementById('user').value || '(empty)';
+      // For privacy and safety we don't log or send real credentials.
+      // Show the user a friendly message and link to YouTube tutorial.
+      alert('This is a demo login form — credentials will NOT be sent.\\n\\nIf you want to integrate real Instagram login, use official OAuth flow.\\nClick "Watch tutorial on YouTube" for a step-by-step video.');
+    }
+
+    // OPTIONAL: let the YouTube button be customizable via JS (example)
+    // Replace the href below with your own video/channel if you want:
+    // document.getElementById('ytLink').href = 'https://www.youtube.com/your-video-or-channel';
+  </script>F
+</body>
+</html>
